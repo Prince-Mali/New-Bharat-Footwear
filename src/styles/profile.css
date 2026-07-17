@@ -143,12 +143,23 @@ a {
 
 .user-profile img {
     margin: 0 var(--space-5);
-    width: 140px;
-    height: 140px;
+    width: 110px;
+    height: 110px;
     border: 4px solid whitesmoke;
     border-radius: 50%;
     object-fit: cover;
     box-shadow: var(--shadow-md);
+}
+
+.profile-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.15rem !important;
+}
+
+.profile-username {
+    font-size: 0.92rem;
+    opacity: 0.85;
+    font-weight: 500;
 }
 
 .user-profile button {
@@ -184,6 +195,205 @@ a {
 
 .user-profile-data p {
     margin-bottom: 0.2rem;
+}
+
+/* Account Overview stat tiles */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+}
+
+.stat-tile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.stat-tile:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-md);
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    font-size: 1.15rem;
+}
+
+.stat-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.stat-value {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--color-ink);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--color-muted);
+}
+
+/* Personal Info + Address cards */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    align-items: start;
+}
+
+.info-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4) var(--space-5);
+}
+
+.info-card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.info-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.info-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+}
+
+.info-list li + li {
+    border-top: 1px dashed var(--color-border);
+}
+
+.info-icon {
+    width: 2.2rem;
+    height: 2.2rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--color-surface-alt);
+    color: var(--color-primary-dark);
+    font-size: 0.92rem;
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+.info-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+}
+
+.info-value {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    overflow-wrap: anywhere;
+}
+
+.address-block {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-2) 0 var(--space-4);
+}
+
+.address-block p {
+    font-size: 0.95rem;
+    color: var(--color-body);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.address-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: var(--color-muted);
+    padding: var(--space-4) 0;
+}
+
+.address-empty i {
+    font-size: 1.8rem;
+    color: var(--color-border-strong);
+    margin-bottom: var(--space-2);
+}
+
+.address-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-strong);
+    color: var(--color-body);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    transition: border-color 0.15s var(--ease), color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.btn-secondary:hover {
+    color: var(--color-primary-dark);
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-light);
+}
+
+@media (max-width : 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width : 640px) {
+    .stats-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width : 800px) {
@@ -237,6 +447,77 @@ a {
     border-radius: var(--radius-md);
     border: 1px solid var(--color-border);
     overflow: hidden;
+}
+
+.order-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.order-summary-left {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.order-id {
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--color-ink);
+}
+
+.order-date {
+    font-size: 0.78rem;
+    color: var(--color-muted);
+}
+
+.order-summary-right {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.order-total {
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+}
+
+.order-status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.28rem 0.7rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.order-status-badge.pending {
+    color: #8A5A12;
+    background-color: #FDF3E7;
+}
+
+.order-status-badge.shipped {
+    color: #3B5FE0;
+    background-color: #EAEEFC;
+}
+
+.order-status-badge.delivered {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+}
+
+.order-status-badge.cancelled,
+.order-status-badge.canceled {
+    color: var(--color-danger);
+    background-color: var(--color-danger-bg);
 }
 
 .order .card {
@@ -300,10 +581,88 @@ a {
     border-radius: var(--radius-md);
 }
 
+/* empty-orders */
+.order-container .empty {
+    width: fit-content;
+    margin: 3rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.order-container .empty img {
+    width: 160px;
+    opacity: 0.85;
+}
+
+.order-container .empty h4 {
+    text-align: center;
+    font-size: 1.1rem;
+    margin: var(--space-4) 0;
+    font-weight: 700;
+}
+
+.order-container .empty button {
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    padding: 0.65rem 1.5rem;
+    font-weight: 700;
+    transition: background-color 0.15s var(--ease);
+}
+
+.order-container .empty button a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.order-container .empty button:hover {
+    background-color: var(--color-primary-dark);
+}
+
 /* update-profile form */
+.edit-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    text-decoration: none;
+    margin-bottom: var(--space-3);
+    transition: color 0.15s var(--ease);
+}
+
+.edit-form-back:hover {
+    color: var(--color-primary-dark);
+}
+
 .form {
     background-color: var(--color-surface);
     border-radius: var(--radius-lg);
+}
+
+.form-hint {
+    font-size: 0.8rem;
+    color: var(--color-muted);
+    margin-top: 0.3rem;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+}
+
+.form-actions .btn-secondary {
+    padding: 0.6rem 1.2rem;
+}
+
+.form-actions .btn-primary {
+    padding: 0.6rem 1.6rem;
 }
 
 .main-container h3 {

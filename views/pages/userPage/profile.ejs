@@ -27,9 +27,51 @@
     </div>
 
     <script>
+        // Account Overview stats (Total Orders / Wishlist Items) are not part of the
+        // profile payload, so they're filled in by reusing the existing /orders and
+        // /wishlist routes client-side. This has to be re-run after every AJAX swap
+        // of #main-content, since injected <script> tags never execute on innerHTML.
+        function loadAccountStats() {
+            let orderStatEl = document.getElementById('stat-orders');
+            let wishlistStatEl = document.getElementById('stat-wishlist');
+
+            if (orderStatEl) {
+                fetch('/orders')
+                    .then(res => res.text())
+                    .then(html => {
+                        let doc = new DOMParser().parseFromString(html, 'text/html');
+                        let ids = new Set();
+                        doc.querySelectorAll('.order[data-order-id]').forEach(el => ids.add(el.dataset.orderId));
+                        let valueEl = orderStatEl.querySelector('.stat-value');
+                        if (valueEl) valueEl.textContent = ids.size;
+                    })
+                    .catch(() => {
+                        let valueEl = orderStatEl.querySelector('.stat-value');
+                        if (valueEl) valueEl.textContent = '0';
+                    });
+            }
+
+            if (wishlistStatEl) {
+                fetch('/wishlist')
+                    .then(res => res.text())
+                    .then(html => {
+                        let doc = new DOMParser().parseFromString(html, 'text/html');
+                        let count = doc.querySelectorAll('.cards .card').length;
+                        let valueEl = wishlistStatEl.querySelector('.stat-value');
+                        if (valueEl) valueEl.textContent = count;
+                    })
+                    .catch(() => {
+                        let valueEl = wishlistStatEl.querySelector('.stat-value');
+                        if (valueEl) valueEl.textContent = '0';
+                    });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAccountStats);
+
         document.querySelectorAll('.sidebar-link').forEach(link => {
         link.addEventListener('click', function (event) {
-            event.preventDefault();                
+            event.preventDefault();
             let target = this.getAttribute('data-target');
             // console.log(target);
 
@@ -37,6 +79,9 @@
             .then(response => response.text())
             .then(data => {
                 document.getElementById('main-content').innerHTML = data;
+                if (target === 'account-main') {
+                    loadAccountStats();
+                }
             })
             .catch(error => console.error('Error loading content:', error));
             });
