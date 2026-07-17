@@ -5,47 +5,136 @@
 /* main div */
 
 .main {
-    margin-top: 1rem;
+    margin-top: var(--space-5);
+    padding: 0 var(--space-4);
 
     a {
         text-decoration: none;
-        color: #222;
+        color: var(--color-body);
     }
 }
 
+.main h2 {
+    font-weight: 800;
+    font-size: 1.7rem;
+    margin-bottom: var(--space-4);
+}
+
 .cards {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: var(--space-4);
+}
+
+.cards > .card {
+    min-width: 0;
 }
 
 .card {
-    width: 15vw;
-    border: none;
-    
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease), border-color 0.2s var(--ease);
+
     p {
         margin: 0;
     }
 }
 
+.card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-4px);
+    border-color: var(--color-border-strong);
+}
+
 .card img {
-    max-width: 200px;
-    padding: 0.5rem;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 4/3;
+    object-fit: contain;
+    padding: var(--space-3);
+    background-color: var(--color-surface-alt);
+}
+
+.card-body {
+    padding: var(--space-3);
+    padding-top: 0;
+}
+
+.card-title {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--color-ink);
+}
+
+.card-body .card-text {
+    color: var(--color-primary-dark);
+    font-weight: 700;
+    margin-top: var(--space-1) !important;
+}
+
+.card-btn {
+    margin-top: 0 !important;
+    padding: 0 var(--space-3) var(--space-3);
+}
+
+.card-btn a {
+    color: var(--color-danger);
+    font-size: 0.82rem;
+    font-weight: 600;
 }
 
 .card-btn a:hover {
-    color: red;
+    color: var(--color-danger);
+    text-decoration: underline;
 }
 
 @media (max-width : 800px) {
     .cards {
         width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-3);
     }
+}
 
-    .cards .card {
-        width: 50%;
-    }
+/* empty-wishlist */
+.empty {
+    width: fit-content;
+    margin: 4rem auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
 
-    .card img {
-        width: 100%;
-    }
+.empty img {
+    width: 200px;
+    opacity: 0.85;
+}
+
+.empty h4 {
+    text-align: center;
+    font-size: 1.2rem;
+    margin: var(--space-4) 0;
+    font-weight: 700;
+}
+
+.empty button {
+    border: none;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+    padding: 0.7rem 1.6rem;
+    font-weight: 700;
+    transition: background-color 0.15s var(--ease);
+}
+
+.empty button a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.empty button:hover {
+    background-color: var(--color-primary-dark);
 }

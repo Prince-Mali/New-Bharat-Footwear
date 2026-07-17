@@ -1,22 +1,12 @@
 <% layout('layouts/boilerplate') %>
-<style>
-    footer {
-        display: none;
-    }
-    .product-form {
-    padding: 0 2rem;
-    }
-
-    .product-form .btn {
-        background-color: #45adbb;
-        color: #fff;
-        font-weight: 600;
-    }
-</style>
+<link rel="stylesheet" href="/stylesheets/adminPage.css">
 
 <body>
-    <h1>Edit Product</h1>
-    <div class="product-form">
+    <div class="ps-2 pt-2">
+        <a class="admin-back-link" href="/admin"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+    </div>
+    <h1 class="admin-page-title ps-2">Edit Product</h1>
+    <div class="product-form mx-2">
         <form action="/<%= product._id %>/edit" method="post" class="needs-validation" novalidate enctype="multipart/form-data">
             <div class="row">
                 <div class="mb-3 col-md-6">
@@ -92,7 +82,7 @@
                 </div>
             </div>
             <div class="mb-1">
-                <input type="submit" class="btn" value="Add product">
+                <input type="submit" class="btn" value="Update Product">
             </div>
         </form>
     </div>

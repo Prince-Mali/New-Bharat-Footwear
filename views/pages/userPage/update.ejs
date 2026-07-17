@@ -1,15 +1,10 @@
 <%- layout('layouts/boilerplate') %>
-
-<style>
-    .footer-container {
-        display: none;
-    }
-</style>
+<link rel="stylesheet" href="/stylesheets/profile.css">
 
 <body>
-    <div class="main-container mt-2 p-2">
+    <div class="main-container mt-4 mb-4" style="max-width: 560px; margin-left: auto; margin-right: auto;">
         <h3>Update Profile</h3>
-        <div class="form p-2">
+        <div class="form">
             <form action="/profile/<%= currUser._id %>" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
                 <div class="mb-3">
                     <label for="" class="form-label">Full Name</label>
