@@ -1,6 +1,4 @@
-if(process.env.Node_ENV  != 'production') {
-    require('dotenv').config();
-};
+const config = require('./config');
 const express = require('express');
 const app = express();
 const path = require('path');
@@ -27,15 +25,13 @@ const methodOverride = require('method-override');
 const crypto = require('crypto');
 
 // Database connection ---
-const dbUrl = process.env.DB_URL;
-
 main().then((res) => {
     console.log('connection successful!')
 }).catch((err) => {console.log(err)});
 
 
 async function main() {
-    await mongoose.connect(dbUrl);
+    await mongoose.connect(config.dbUrl);
 };
 
 // middelwares
@@ -55,9 +51,9 @@ app.use(cookieParser()); // cookie-parser
 
 // session --
 let store = MongoStore.create({
-    mongoUrl : dbUrl,
+    mongoUrl : config.dbUrl,
     crypto : {
-        secret : process.env.SECRET
+        secret : config.sessionSecret
     },
     touchAfter: 24 * 3600
 });
@@ -68,14 +64,14 @@ store.on('error', (err) => {
 
 let sessionOptions = {
     store : store,
-    secret : process.env.SECRET,
+    secret : config.sessionSecret,
     resave : false,
     saveUninitialized: false,
     cookie : {
         expires : Date.now() + 7*24*60*60*1000,
         maxAge : 7*24*60*60*1000,
         httpOnly : true,
-        secure: false,
+        secure: config.isProduction,
         sameSite : 'Lax'
     }
 }
@@ -97,6 +93,7 @@ app.use((req, res, next) => {
     res.locals.success = req.flash('success');
     res.locals.error = req.flash('error');
     res.locals.currUser = req.user;
+    res.locals.mapToken = config.mapToken;
     next();
 });
 
@@ -155,5 +152,7 @@ app.use((err, req, res, next) => {
     res.status(500).send('Something broke!');
 });
 
-// server listening on port 8080 ---
-app.listen(8080);
+// server listening ---
+app.listen(config.port, () => {
+    console.log(`Server listening on port ${config.port}`);
+});

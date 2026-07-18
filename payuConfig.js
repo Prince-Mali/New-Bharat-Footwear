@@ -1,6 +1,7 @@
 const PayU = require('payu-websdk');
+const config = require('./config');
 
 module.exports.payuClient = new PayU({
-  key: process.env.PAYU_API_KEY,
-  salt: process.env.PAYU_SALT_256BIT,
-},'TEST');     // Possible value  = TEST/LIVE
+  key: config.payu.key,
+  salt: config.payu.salt,
+}, config.payu.mode);     // Possible value  = TEST/LIVE

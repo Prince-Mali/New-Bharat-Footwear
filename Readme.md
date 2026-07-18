@@ -56,36 +56,68 @@ Go and check out :- https://new-bharat-footwear.onrender.com/
 ## 📝 Installation & Setup
 
 ### Prerequisites
-- Node.js v16+
-- MongoDB
+- **Node.js 20 LTS or 22 LTS** (primary target: 22 LTS). An `.nvmrc` / `.node-version` file is included — run `nvm use` (or your version manager's equivalent) to pick up the right version automatically.
+- **npm 10+** (ships with Node 20/22)
+- MongoDB (local instance or a connection string such as MongoDB Atlas)
 
 ### Steps to Run Locally
 1. Clone the repository:
    ```bash
    git clone https://github.com/Prince-Mali/New-Bharat-Footwear.git
+   ```
 
 2. Navigate to the project directory:
-    ``` bash 
-    cd new-bharat-footwear
+   ```bash
+   cd new-bharat-footwear
+   ```
 
-3. Install dependencies:
-    ``` 
-    npm install
+3. (Optional) Use the pinned Node version:
+   ```bash
+   nvm use
+   ```
 
-4. Set up the .env file with the following variables:
-    ``` bash 
-    SECRET=your-session-secret
-    MONGO_URI=your-mongodb-uri
-    PAYU_KEY=your-payu-key
-    PAYU_SALT=your-payu-salt
+4. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-5. Start the server:
-    ``` bash 
-    npm start
+5. Set up the .env file (copy `.env.example` to `.env` and fill in real values):
+   ```bash
+   cp .env.example .env
+   ```
+   Then edit `.env`:
+   ```bash
+   NODE_ENV=development
+   PORT=8080
+   BASE_URL=http://localhost:8080
+   DB_URL=your-mongodb-uri
+   SECRET=your-session-secret
+   CLOUD_NAME=your-cloudinary-cloud-name
+   CLOUD_API_KEY=your-cloudinary-api-key
+   CLOUD_API_SECRET=your-cloudinary-api-secret
+   PAYU_API_KEY=your-payu-key
+   PAYU_SALT_256BIT=your-payu-256bit-salt
+   PAYU_MODE=TEST
+   MAP_TOKEN=your-tomtom-maps-api-key
+   ```
+   > `SECRET` is used to encrypt session data in MongoDB and must be at least 8 characters long and include at least 2 uppercase, 2 lowercase, 2 numeric, and 2 special characters (e.g. `Sample#Secret99!`), or session storage will fail to start.
 
-6. Open your browser and visit: 
-   ``` bash
-    http://localhost:8080
+6. Start the server:
+   ```bash
+   npm start
+   ```
+
+7. Open your browser and visit:
+   ```
+   http://localhost:8080
+   ```
+
+### Clean reinstall
+If you ever hit dependency issues, wipe and reinstall from the committed lockfile:
+```bash
+rm -rf node_modules package-lock.json
+npm install
+```
 
 
 # 🎯 Future Improvements

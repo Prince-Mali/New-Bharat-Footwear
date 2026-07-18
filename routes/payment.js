@@ -5,6 +5,7 @@ const { isLoggedIn } = require('../middleware');
 const Order = require('../model/order');
 const User = require('../model/user');
 const Cart = require('../model/cart');
+const config = require('../config');
 
 router.get('/pay', isLoggedIn, async (req, res) => {
     req.session.userId = req.user._id;
@@ -33,8 +34,8 @@ router.get('/pay', isLoggedIn, async (req, res) => {
                 email: order.address.email,
                 // address1 : order.userId,
                 phone: order.address.contact,
-                surl: 'https://new-bharat-footwear.onrender.com/success',
-                furl: "https://new-bharat-footwear.onrender.com/failure"
+                surl: `${config.baseUrl}/success`,
+                furl: `${config.baseUrl}/failure`
             };
 
             try {
