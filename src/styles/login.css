@@ -1,27 +1,64 @@
+.footer-container {
+    display: none;
+}
+
 .main {
     align-content: center;
     justify-content: center;
+    min-height: 70vh;
 }
 
 .col {
-    border: 1px solid #22222274;
-    border-radius: 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.heading h3 {
+    font-weight: 800;
+    font-size: 1.6rem;
+    margin-bottom: var(--space-2);
+}
+
+form .mt-3 label {
+    font-weight: 600;
+    font-size: 0.88rem;
 }
 
 .btn {
     width: 100%;
-    background-color: #45adbb;
-    font-weight: 600;
+    background-color: var(--color-primary);
+    color: #fff;
+    font-weight: 700;
     border: none;
+    padding: 0.7rem;
+    border-radius: var(--radius-sm);
+    letter-spacing: 0.02em;
+    transition: background-color 0.15s var(--ease);
 }
 
 .btn:hover {
-    background-color: #45adbb;
-    color: #222;
+    background-color: var(--color-primary-dark);
+    color: #fff;
+}
+
+.col hr {
+    margin: var(--space-5) 0 var(--space-4);
+    border-color: var(--color-border);
+    opacity: 1;
+}
+
+.col h6 {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+    font-weight: 500;
 }
 
 a {
     text-decoration: none;
+    color: var(--color-primary-dark);
+    font-weight: 600;
 }
 
 .col a:hover {
@@ -30,16 +67,13 @@ a {
 
 @media (max-width : 1000px) {
     .col {
-        width: 80% !important;
+        width: 60% !important;
     }
 }
 
 @media (max-width : 600px) {
     .col {
-        width: 90% !important;
-        border: none;
+        width: 92% !important;
+        box-shadow: var(--shadow-sm);
     }
-}
-.footer-container {
-    display: none;
 }

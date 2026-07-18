@@ -1,38 +1,11 @@
 <% layout('layouts/boilerplate') %>
 <link rel="stylesheet" href="/stylesheets/rating.css">
-<style>
-    .footer-container {
-        display: none;
-    }
-    .container {
-        margin-top: 1rem;
-        padding: 1rem;
-        background-color: rgba(220, 220, 220, 0.592);
-        border-radius: 1rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-    .main {
-        height: 100%;
-        min-width: 60%;
-        padding: 0 1rem;
-    }
-    img {
-        width: 100px;
-        aspect-ratio: 3/2;
-        object-fit: contain;
-    }
-    .btn {
-        background-color: #31B3C0;
-        color: #fff;
-    }
-</style>
+<link rel="stylesheet" href="/stylesheets/review.css">
 
 <body>
     <div class="main">
         <h4 class="mb-3"><b>Write Review</b></h4>
-        <div class="product-detail" style="display: flex; column-gap: 1rem;">
+        <div class="review-product">
             <div class="img">
                 <img loading="lazy" src="<%= product.imageUrl %>" alt="">
             </div>

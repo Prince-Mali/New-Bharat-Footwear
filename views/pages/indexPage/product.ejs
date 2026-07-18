@@ -7,13 +7,13 @@
         </div>
         <div class="product-details">
             <h1><%= product.title %></h1>
-            <p class="total-ratings" style="border: 1px solid black; display: inline;">3.9<i class="fa-solid fa-star"></i> &nbsp;46 Ratings</p>
+            <p class="total-ratings">3.9<i class="fa-solid fa-star"></i> &nbsp;46 Ratings</p>
 
             <hr>
 
-            <p>&#8377;<%= product.price %>/-</p>
-            <p>Color : <%= product.color %></p>
-            <p>Size : <%= product.size %></p>
+            <p class="price">&#8377;<%= product.price %>/-</p>
+            <p class="meta-line">Color : <%= product.color %></p>
+            <p class="meta-line">Size : <%= product.size %></p>
 
             <!-- ------- -->
 
@@ -59,15 +59,16 @@
                 <% if(productReviews && productReviews.length ) { %>
                     <div class="reviews">
                         <% productReviews.forEach(review => { %>
-                            <p>
-                                <span style="border: 0.5px solid black; padding: 0.1rem;"><%= review.rating %>&nbsp;<i class="fa-solid fa-star"></i></span>
-                                &nbsp;<%= review.comment %>
-                            </p>
-                            <p>
-                                <span><%= review.userId.name %></span>&nbsp;|
-                                <%= review.date.toString().split(' ').slice(1,4).join(' ') %>
-                            </p>
-                            <hr>
+                            <div class="review-card">
+                                <p>
+                                    <span class="review-rating"><%= review.rating %>&nbsp;<i class="fa-solid fa-star"></i></span>
+                                    &nbsp;<%= review.comment %>
+                                </p>
+                                <p class="review-meta">
+                                    <span><%= review.userId.name %></span>&nbsp;|
+                                    <%= review.date.toString().split(' ').slice(1,4).join(' ') %>
+                                </p>
+                            </div>
                         <% }); %>
                     </div>
                 <% } else { %>

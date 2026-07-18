@@ -20,14 +20,14 @@
                     <li class="nav-item"><a class="nav-link" href="/women">Woman's</a>
                     </li>
                     <li><a class="nav-link" href="/kids">Kid's</a></li>
-                    <li><a class="nav-link" href="/wishlist">Wishlist</a></li>
-                    <li><a class="nav-link" href="/cart">Cart</a></li>
+                    <li><a class="nav-link" href="/wishlist"><i class="fa-regular fa-heart"></i>Wishlist</a></li>
+                    <li><a class="nav-link" href="/cart"><i class="fa-solid fa-bag-shopping"></i>Cart</a></li>
                     <% if(!currUser) { %>
                         <li><a class="nav-link" href="/login"><b>Login</b></a></li>
                         <li><a class="nav-link" href="/signup"><b>Signup</b></a></li>
                     <% } %>
                     <% if(currUser) { %>
-                        <li><a href="/profile/<%= currUser._id %>" class="nav-link"><b>Profile</b></a></li>
+                        <li><a href="/profile/<%= currUser._id %>" class="nav-link"><i class="fa-regular fa-user"></i><b>Profile</b></a></li>
                     <% } %>
                 </ul>
             </div>
